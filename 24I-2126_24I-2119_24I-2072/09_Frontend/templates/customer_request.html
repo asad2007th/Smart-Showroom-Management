@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-showroom-mode="{{ 'live' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer requests | Aurel Motor Group</title>
+  <link rel="icon" href="../static/favicon.ico">
+  <link rel="stylesheet" href="../static/app.css">
+</head>
+<body class="customer-site">
+  <main class="source-launcher">
+    <p class="eyebrow">Aurel Motor Group</p>
+    <h1>Open the customer request form</h1>
+    <p>Double-click <strong>Start Showroom.cmd</strong> in the <strong>09_Frontend</strong> folder. Then select <strong>Send a customer request</strong> on the sign-in page.</p>
+    <a class="button primary" href="http://127.0.0.1:5000/customer-request">Open the running form</a>
+  </main>
+  <main class="customer-card">
+    <a class="customer-back" href="{{ url_for('home') }}">Staff sign-in</a>
+    <p class="eyebrow">Aurel Motor Group</p>
+    <h1>Tell us what you’re looking for.</h1>
+    {% if receipt %}
+      <p role="status">Request <strong>#{{ receipt }}</strong> has been received. Keep this number for your showroom consultant.</p>
+      <a class="button primary" href="{{ url_for('customer_request') }}">Send another request</a>
+    {% else %}
+      <p>Choose a showroom and model. Our sales team will follow up with availability and next steps.</p>
+      {% if error %}<p class="inline-error" role="alert">{{ error }}</p>{% endif %}
+      <form class="customer-form" method="post">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <label class="field">Preferred showroom
+          <select name="branch" required>
+            <option value="">Choose a branch</option>
+            {% for branch in branches %}
+            <option value="{{ branch.Branch_Id }}" {% if values.get('branch') == branch.Branch_Id|string %}selected{% endif %}>{{ branch.Branch_Name }} · {{ branch.City }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label class="field">Model and variant
+          <select name="model" required>
+            <option value="">Choose a model</option>
+            {% for model in models %}
+            <option value="{{ model.Model_Id }}" {% if values.get('model') == model.Model_Id|string %}selected{% endif %}>{{ model.Make }} {{ model.Model_Name }} · {{ model.Variant }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label class="field">Request type
+          <select name="inquiry_type" required>
+            {% for option in ('Test Drive', 'Purchase', 'Booking request', 'Trade-in', 'Service Appointment') %}
+            <option {% if values.get('inquiry_type') == option %}selected{% endif %}>{{ option }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label class="field">CNIC (13 digits)
+          <input name="cnic" maxlength="13" inputmode="numeric" pattern="[0-9]{13}" required>
+        </label>
+        <label class="field">First name
+          <input name="first_name" maxlength="30" autocomplete="given-name" required>
+        </label>
+        <label class="field">Last name
+          <input name="last_name" maxlength="30" autocomplete="family-name" required>
+        </label>
+        <label class="field">Phone
+          <input name="phone" maxlength="15" type="tel" autocomplete="tel" required>
+        </label>
+        <label class="field">Email (optional)
+          <input name="email" maxlength="80" type="email" autocomplete="email">
+        </label>
+        <label class="field customer-wide">Notes (optional)
+          <textarea name="notes" maxlength="180" rows="3"></textarea>
+        </label>
+        <button class="button primary" type="submit">Send request</button>
+      </form>
+    {% endif %}
+  </main>
+</body>
+</html>

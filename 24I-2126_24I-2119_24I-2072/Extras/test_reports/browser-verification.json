@@ -1,0 +1,46 @@
+{
+  "public_inquiry": 100020,
+  "role_pages": {
+    "Administrator": {
+      "dashboard": "Showroom overview",
+      "leads": "Lead pipeline",
+      "drives": "Test drives",
+      "bookings": "Bookings",
+      "inventory": "Live inventory",
+      "procurement": "Procurement and transfers",
+      "workshop": "Workshop",
+      "finance": "Finance",
+      "approvals": "Approvals",
+      "reports": "MIS reports",
+      "audit": "Audit trail"
+    },
+    "Sales Consultant": {
+      "dashboard": "Sales desk",
+      "leads": "Lead pipeline",
+      "drives": "Test drives",
+      "bookings": "Bookings",
+      "inventory": "Live inventory",
+      "approvals": "Approvals",
+      "reports": "MIS reports"
+    },
+    "Inventory Manager": {
+      "dashboard": "Inventory control",
+      "inventory": "Live inventory",
+      "procurement": "Procurement and transfers",
+      "approvals": "Approvals",
+      "reports": "MIS reports"
+    },
+    "Finance Officer": {
+      "dashboard": "Finance ledger",
+      "finance": "Finance",
+      "approvals": "Approvals",
+      "reports": "MIS reports"
+    },
+    "Workshop Manager": {
+      "dashboard": "Service lane",
+      "inventory": "Live inventory",
+      "workshop": "Workshop",
+      "reports": "MIS reports"
+    }
+  }
+}

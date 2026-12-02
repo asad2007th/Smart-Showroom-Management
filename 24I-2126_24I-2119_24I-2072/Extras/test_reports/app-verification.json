@@ -1,0 +1,74 @@
+{
+  "account_menus": {
+    "Administrator": [
+      "dashboard",
+      "leads",
+      "drives",
+      "bookings",
+      "inventory",
+      "procurement",
+      "workshop",
+      "finance",
+      "approvals",
+      "reports",
+      "audit"
+    ],
+    "Sales Consultant": [
+      "dashboard",
+      "leads",
+      "drives",
+      "bookings",
+      "inventory",
+      "approvals",
+      "reports"
+    ],
+    "Inventory Manager": [
+      "dashboard",
+      "inventory",
+      "procurement",
+      "approvals",
+      "reports"
+    ],
+    "Finance Officer": [
+      "dashboard",
+      "finance",
+      "approvals",
+      "reports"
+    ],
+    "Workshop Manager": [
+      "dashboard",
+      "inventory",
+      "workshop",
+      "reports"
+    ]
+  },
+  "protected_pages_checked_per_role": 11,
+  "permission_and_session_checks": [
+    "guest access denied",
+    "invalid password rejected",
+    "cross-role view and action denied",
+    "missing CSRF rejected",
+    "invalid form rejected",
+    "sensitive fields masked"
+  ],
+  "workflow": {
+    "inquiry": 100014,
+    "test_drive": 4,
+    "vin": "AU000000000000001",
+    "booking": 7,
+    "payment": 8,
+    "invoice": "INV-AUR-1008",
+    "final_booking_status": "Delivered",
+    "service_job": 4,
+    "service_status": "Completed"
+  },
+  "reports": {
+    "sales": "Sales by branch and model",
+    "stock": "Utilization and ageing by model",
+    "leads": "Response and delivery by branch",
+    "finance": "Financial totals",
+    "approvals": "Approval workflow timing"
+  },
+  "public_request_id": 100013,
+  "sales_drill_records": 1
+}

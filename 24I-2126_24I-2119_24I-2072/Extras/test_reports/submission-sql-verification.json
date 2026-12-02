@@ -1,0 +1,416 @@
+{
+  "seed_counts": {
+    "Vehicles": 10014,
+    "Inquiries": 100013,
+    "Transaction_Rows": 100001,
+    "SQL_Version": "17.0.1000.7"
+  },
+  "transactions": {
+    "concurrency": {
+      "before": {
+        "VIN": "AU53B26050530A4D9",
+        "Vehicle_Status": "Available",
+        "Booking_Id": null,
+        "Booking_Status": null,
+        "Allocation_Status": null,
+        "Inquiry_Status": null
+      },
+      "after": {
+        "VIN": "AU53B26050530A4D9",
+        "Vehicle_Status": "Reserved",
+        "Booking_Id": 7,
+        "Booking_Status": "Reserved",
+        "Allocation_Status": "Active",
+        "Inquiry_Status": "Booked"
+      },
+      "winner_spid": 53,
+      "loser_spid": 54,
+      "observed_sql_wait": "LCK_M_U",
+      "attempts": [
+        100014,
+        100015
+      ],
+      "second_result": {
+        "sql_error": 51113,
+        "message": "This chassis is already reserved, sold or unavailable.",
+        "elapsed_ms": 42.1
+      },
+      "bookings_for_same_vin": 1
+    },
+    "consultant": {
+      "before": {
+        "Inquiry_Id": 100016,
+        "Consultant_Id": null,
+        "Consultant_Status": null,
+        "Inquiry_Status": "New"
+      },
+      "after_assignment": {
+        "Inquiry_Id": 100016,
+        "Consultant_Id": 1,
+        "Consultant_Status": "Assigned",
+        "Inquiry_Status": "New"
+      },
+      "after_contact": {
+        "Inquiry_Id": 100016,
+        "Consultant_Id": 1,
+        "Consultant_Status": "Busy",
+        "Inquiry_Status": "Contacted"
+      },
+      "after_close": {
+        "Inquiry_Id": 100016,
+        "Consultant_Id": 1,
+        "Consultant_Status": "Completed",
+        "Inquiry_Status": "Lost"
+      },
+      "after_reset": {
+        "Inquiry_Id": 100016,
+        "Consultant_Id": 1,
+        "Consultant_Status": "Available",
+        "Inquiry_Status": "Lost"
+      },
+      "activity": [
+        {
+          "Status": "Assigned",
+          "Activity_At": "2026-11-27 00:18:16"
+        },
+        {
+          "Status": "Busy",
+          "Activity_At": "2026-11-27 00:18:16"
+        },
+        {
+          "Status": "Completed",
+          "Activity_At": "2026-11-27 00:18:16"
+        },
+        {
+          "Status": "Available",
+          "Activity_At": "2026-11-27 00:18:16"
+        }
+      ]
+    },
+    "payment_before": {
+      "VIN": "AU53B26050530A4D9",
+      "Vehicle_Status": "Reserved",
+      "Booking_Id": 7,
+      "Booking_Status": "Reserved",
+      "Allocation_Status": "Active",
+      "Inquiry_Status": "Booked"
+    },
+    "payment_error": {
+      "sql_error": 2627,
+      "message": "Violation of UNIQUE KEY constraint 'UQ_INVOICE_Invoice_No'. Cannot insert duplicate key in object 'dbo.INVOICE'. The duplicate key value is (INV-AUR-1008)."
+    },
+    "payment_after_rollback": {
+      "payments_with_reference": 0,
+      "state": {
+        "VIN": "AU53B26050530A4D9",
+        "Vehicle_Status": "Reserved",
+        "Booking_Id": 7,
+        "Booking_Status": "Reserved",
+        "Allocation_Status": "Active",
+        "Inquiry_Status": "Booked"
+      },
+      "rolled_back": {
+        "Operation": "Record payment and invoice",
+        "Result": "Rolled Back",
+        "Record_Id": 8,
+        "Logged_At": "2026-11-27 00:18:17"
+      }
+    },
+    "payment_committed": {
+      "Payment_Id": 9,
+      "Amount": "5810000.00",
+      "Invoice_No": "INV-AUR-1009",
+      "Booking_Status": "Sold",
+      "Vehicle_Status": "Sold"
+    },
+    "payment_audit": [
+      {
+        "Action_Name": "Created",
+        "Record_Id": 9,
+        "Details": "PKR 5810000.00",
+        "Logged_At": "2026-11-27 00:18:18"
+      }
+    ],
+    "unpaid_sale_blocked": {
+      "sql_error": 51005,
+      "message": "Sale requires this booking reservation and full net payment."
+    },
+    "sold_chassis_blocked": {
+      "sql_error": 51113,
+      "message": "This chassis is already reserved, sold or unavailable."
+    },
+    "after_delivery": {
+      "VIN": "AU53B26050530A4D9",
+      "Vehicle_Status": "Delivered",
+      "Booking_Id": 7,
+      "Booking_Status": "Delivered",
+      "Allocation_Status": "Fulfilled",
+      "Inquiry_Status": "Delivered"
+    },
+    "discount": {
+      "discount_blocked": {
+        "sql_error": 51004,
+        "message": "This booking or discount needs an approved request."
+      },
+      "discount_pending": {
+        "Status": "Pending",
+        "Action_Type": "Discount"
+      },
+      "discount_executed": {
+        "Status": "Executed",
+        "Discount": "190000.00"
+      }
+    }
+  },
+  "triggers": {
+    "vehicle_transfer": {
+      "before": {
+        "VIN": "AU3688DADE73A847C",
+        "Branch_Id": 1,
+        "Status": "Available"
+      },
+      "blocked": {
+        "sql_error": 51010,
+        "message": "The transfer needs an approved request."
+      },
+      "after": {
+        "VIN": "AU3688DADE73A847C",
+        "Branch_Id": 2,
+        "Status": "Available"
+      }
+    },
+    "item_transfer": {
+      "before": [
+        {
+          "Branch_Id": 1,
+          "Quantity": 12
+        },
+        {
+          "Branch_Id": 2,
+          "Quantity": 16
+        }
+      ],
+      "after": [
+        {
+          "Branch_Id": 1,
+          "Quantity": 11
+        },
+        {
+          "Branch_Id": 2,
+          "Quantity": 17
+        }
+      ]
+    },
+    "parts_issue": {
+      "before": {
+        "Inventory_Id": 10,
+        "Quantity": 18,
+        "Reorder_Level": 5
+      },
+      "negative_stock_blocked": {
+        "sql_error": 51009,
+        "message": "Quantity exceeds current parts stock."
+      },
+      "after": {
+        "Inventory_Id": 10,
+        "Quantity": 4,
+        "Reorder_Level": 5
+      },
+      "alert": {
+        "Available_Qty": 4,
+        "Threshold_Qty": 5,
+        "Cleared_At": null
+      },
+      "after_job_completion": {
+        "Qty": 14,
+        "Status": "Consumed",
+        "Consumed_At": "2026-11-27 00:18:18"
+      }
+    },
+    "model_stock_alert": {
+      "open": {
+        "Available_Qty": 1,
+        "Threshold_Qty": 2,
+        "Cleared_At": null
+      },
+      "cleared": {
+        "Available_Qty": 2,
+        "Threshold_Qty": 2,
+        "Cleared_At": "2026-11-27 00:18:18"
+      }
+    },
+    "refund": {
+      "blocked": {
+        "sql_error": 51015,
+        "message": "Refund requires approval before execution."
+      },
+      "after": {
+        "Amount": "5000.00",
+        "Status": "Refunded",
+        "Refunded_At": "2026-11-27 00:18:18"
+      }
+    },
+    "procurement": {
+      "blocked": {
+        "sql_error": 51018,
+        "message": "Large procurement needs approval before receipt."
+      },
+      "before_qty": 4,
+      "after": {
+        "Status": "Received",
+        "Quantity": 49,
+        "Approval_Status": "Executed"
+      }
+    },
+    "expense_audit": {
+      "before_entries": 0,
+      "after": {
+        "Action_Name": "Created",
+        "DetailS": "Transport",
+        "Logged_At": "2026-11-27 00:18:19"
+      }
+    },
+    "approval_history": [
+      {
+        "Status": "Pending",
+        "Changed_By": 4,
+        "Changed_At": "2026-11-27 00:18:18"
+      },
+      {
+        "Status": "Approved",
+        "Changed_By": 1,
+        "Changed_At": "2026-11-27 00:18:18"
+      },
+      {
+        "Status": "Executed",
+        "Changed_By": 4,
+        "Changed_At": "2026-11-27 00:18:18"
+      }
+    ],
+    "approval_audit": [
+      {
+        "Action_Name": "Pending",
+        "Logged_At": "2026-11-27 00:18:18"
+      },
+      {
+        "Action_Name": "Approved",
+        "Logged_At": "2026-11-27 00:18:18"
+      },
+      {
+        "Action_Name": "Executed",
+        "Logged_At": "2026-11-27 00:18:18"
+      }
+    ]
+  },
+  "database_roles": {
+    "Sales": {
+      "can_read": "V_SALES_LEADS",
+      "columns": [
+        "Inquiry_Id",
+        "Branch_Id",
+        "Branch",
+        "Model_Id",
+        "Consultant_Id",
+        "Customer",
+        "CNIC_Masked",
+        "Phone_Masked",
+        "Loyalty_Tier",
+        "Model",
+        "Inquiry_Type",
+        "Source",
+        "Priority",
+        "Status",
+        "Inquiry_At",
+        "Contacted_At",
+        "Delivered_At",
+        "Response_Minutes",
+        "Lead_Delivery_Days",
+        "Notes",
+        "Consultant"
+      ],
+      "masked_example": {
+        "CNIC_Masked": "*********0101",
+        "Phone_Masked": "*******0101"
+      },
+      "base_table_denied": {
+        "sql_error": 229,
+        "message": "The SELECT permission was denied on the object 'VEHICLE', database 'SmartShowroom_Test', schema 'dbo'."
+      },
+      "margin_view_denied": {
+        "sql_error": 229,
+        "message": "The SELECT permission was denied on the object 'V_ADMIN_VEHICLES', database 'SmartShowroom_Test', schema 'dbo'."
+      },
+      "financial_proc_denied": {
+        "sql_error": 229,
+        "message": "The EXECUTE permission was denied on the object 'Record_Payment', database 'SmartShowroom_Test', schema 'dbo'."
+      }
+    },
+    "Workshop": {
+      "can_read": "V_WORKSHOP_JOBS",
+      "columns": [
+        "Job_Id",
+        "Booking_Id",
+        "Bay_Id",
+        "Branch_Id",
+        "Branch",
+        "Bay_Name",
+        "VIN",
+        "Job_Type",
+        "Priority",
+        "Status",
+        "Attention",
+        "Opened_At",
+        "Due_At",
+        "Finished_At",
+        "Quoted_Amount",
+        "Notes"
+      ]
+    },
+    "Inventory": {
+      "can_read": "V_PART_STOCK",
+      "columns": [
+        "Inventory_Id",
+        "Branch_Id",
+        "Branch",
+        "Item_Id",
+        "SKU",
+        "Item_Name",
+        "Item_Type",
+        "Quantity",
+        "Reorder_Level",
+        "Received_Date",
+        "Status"
+      ]
+    },
+    "Finance": {
+      "can_read": "V_PAYMENTS",
+      "columns": [
+        "Payment_Id",
+        "Booking_Id",
+        "Job_Id",
+        "Branch_Id",
+        "Reference",
+        "Invoice_No",
+        "Amount",
+        "Payment_Method",
+        "Paid_At",
+        "Bank_Name",
+        "Bank_Lease_Masked",
+        "Received_By"
+      ],
+      "masked_lease_example": "****0217"
+    },
+    "Admin": {
+      "can_read": "V_AUDIT",
+      "columns": [
+        "Audit_Id",
+        "Actor",
+        "Entity_Name",
+        "Record_Id",
+        "Action_Name",
+        "Details",
+        "Logged_At"
+      ]
+    }
+  }
+}

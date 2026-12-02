@@ -1,0 +1,462 @@
+{
+  "row_counts": {
+    "Vehicles": 10018,
+    "Inquiries": 100016,
+    "Transactions": 100030
+  },
+  "reads": {
+    "without": {
+      "vehicle-model-branch-status": {
+        "rows": 1,
+        "parameters": [
+          2,
+          2,
+          "Reserved"
+        ],
+        "latency": {
+          "runs": 9,
+          "mean_ms": 2.26,
+          "min_ms": 1.88,
+          "max_ms": 2.75,
+          "samples_ms": [
+            2.523,
+            2.486,
+            2.588,
+            2.43,
+            2.75,
+            1.891,
+            1.894,
+            1.88,
+            1.897
+          ]
+        },
+        "operators": [
+          "Clustered Index Scan [VEHICLE] [PK_VEHICLE]"
+        ],
+        "logical_reads": 115,
+        "plan_file": "vehicle-model-branch-status-without.sqlplan"
+      },
+      "branch-hot-leads": {
+        "rows": 50,
+        "parameters": [
+          1,
+          "New",
+          "2026-05-28 21:39:47"
+        ],
+        "latency": {
+          "runs": 9,
+          "mean_ms": 13.733,
+          "min_ms": 11.057,
+          "max_ms": 16.246,
+          "samples_ms": [
+            16.246,
+            16.078,
+            14.9,
+            13.198,
+            14.589,
+            11.39,
+            12.591,
+            11.057,
+            13.553
+          ]
+        },
+        "operators": [
+          "Sort",
+          "Clustered Index Scan [INQUIRY] [PK_INQUIRY]"
+        ],
+        "logical_reads": 1273,
+        "plan_file": "branch-hot-leads-without.sqlplan"
+      },
+      "transaction-time-window": {
+        "rows": 30,
+        "parameters": [
+          "2026-05-05 00:39:47",
+          "2026-05-05 01:39:47"
+        ],
+        "latency": {
+          "runs": 9,
+          "mean_ms": 12.835,
+          "min_ms": 11.051,
+          "max_ms": 13.695,
+          "samples_ms": [
+            13.479,
+            13.375,
+            13.294,
+            13.695,
+            13.084,
+            12.219,
+            11.051,
+            12.704,
+            12.612
+          ]
+        },
+        "operators": [
+          "Sort",
+          "Clustered Index Scan [TRANSACTION_LOG] [PK_TRANSACTION_LOG]"
+        ],
+        "logical_reads": 1171,
+        "plan_file": "transaction-time-window-without.sqlplan"
+      },
+      "common-status-stock-value": {
+        "rows": 1,
+        "parameters": [],
+        "latency": {
+          "runs": 9,
+          "mean_ms": 3.957,
+          "min_ms": 3.816,
+          "max_ms": 4.126,
+          "samples_ms": [
+            3.845,
+            3.884,
+            4.126,
+            3.934,
+            3.949,
+            4.053,
+            4.071,
+            3.935,
+            3.816
+          ]
+        },
+        "operators": [
+          "Compute Scalar",
+          "Stream Aggregate",
+          "Clustered Index Scan [VEHICLE] [PK_VEHICLE]"
+        ],
+        "logical_reads": 115,
+        "plan_file": "common-status-stock-value-without.sqlplan"
+      },
+      "make-and-model": {
+        "rows": 1,
+        "parameters": [],
+        "latency": {
+          "runs": 9,
+          "mean_ms": 0.18,
+          "min_ms": 0.158,
+          "max_ms": 0.22,
+          "samples_ms": [
+            0.22,
+            0.191,
+            0.186,
+            0.209,
+            0.17,
+            0.161,
+            0.158,
+            0.159,
+            0.162
+          ]
+        },
+        "operators": [
+          "Index Seek [VEHICLE_MODEL] [UQ_MODEL_Name]"
+        ],
+        "logical_reads": 2,
+        "plan_file": "make-and-model-without.sqlplan"
+      }
+    },
+    "with": {
+      "vehicle-model-branch-status": {
+        "rows": 1,
+        "parameters": [
+          2,
+          2,
+          "Reserved"
+        ],
+        "latency": {
+          "runs": 9,
+          "mean_ms": 0.606,
+          "min_ms": 0.491,
+          "max_ms": 0.707,
+          "samples_ms": [
+            0.62,
+            0.583,
+            0.574,
+            0.692,
+            0.653,
+            0.707,
+            0.569,
+            0.565,
+            0.491
+          ]
+        },
+        "operators": [
+          "Nested Loops",
+          "Index Seek [VEHICLE] [IX_VEHICLE_ModelBranchStatus]",
+          "Clustered Index Seek [VEHICLE] [PK_VEHICLE]"
+        ],
+        "logical_reads": 5,
+        "plan_file": "vehicle-model-branch-status-with.sqlplan"
+      },
+      "branch-hot-leads": {
+        "rows": 50,
+        "parameters": [
+          1,
+          "New",
+          "2026-05-28 21:39:47"
+        ],
+        "latency": {
+          "runs": 9,
+          "mean_ms": 12.669,
+          "min_ms": 9.017,
+          "max_ms": 19.601,
+          "samples_ms": [
+            19.601,
+            15.043,
+            15.556,
+            14.022,
+            11.112,
+            9.647,
+            9.017,
+            10.854,
+            9.167
+          ]
+        },
+        "operators": [
+          "Sort",
+          "Clustered Index Scan [INQUIRY] [PK_INQUIRY]"
+        ],
+        "logical_reads": 1491,
+        "plan_file": "branch-hot-leads-with.sqlplan"
+      },
+      "transaction-time-window": {
+        "rows": 30,
+        "parameters": [
+          "2026-05-05 00:39:47",
+          "2026-05-05 01:39:47"
+        ],
+        "latency": {
+          "runs": 9,
+          "mean_ms": 0.407,
+          "min_ms": 0.334,
+          "max_ms": 0.524,
+          "samples_ms": [
+            0.385,
+            0.345,
+            0.334,
+            0.343,
+            0.38,
+            0.364,
+            0.518,
+            0.468,
+            0.524
+          ]
+        },
+        "operators": [
+          "Nested Loops",
+          "Merge Interval",
+          "Concatenation",
+          "Compute Scalar",
+          "Constant Scan",
+          "Index Seek [TRANSACTION_LOG] [IX_TRANSACTION_Time]",
+          "Clustered Index Seek [TRANSACTION_LOG] [PK_TRANSACTION_LOG]"
+        ],
+        "logical_reads": 72,
+        "plan_file": "transaction-time-window-with.sqlplan"
+      },
+      "common-status-stock-value": {
+        "rows": 1,
+        "parameters": [],
+        "latency": {
+          "runs": 9,
+          "mean_ms": 2.623,
+          "min_ms": 2.362,
+          "max_ms": 3.039,
+          "samples_ms": [
+            2.362,
+            2.714,
+            3.039,
+            2.679,
+            2.669,
+            2.634,
+            2.721,
+            2.42,
+            2.37
+          ]
+        },
+        "operators": [
+          "Compute Scalar",
+          "Stream Aggregate",
+          "Clustered Index Scan [VEHICLE] [PK_VEHICLE]"
+        ],
+        "logical_reads": 115,
+        "plan_file": "common-status-stock-value-with.sqlplan"
+      },
+      "make-and-model": {
+        "rows": 1,
+        "parameters": [],
+        "latency": {
+          "runs": 9,
+          "mean_ms": 0.142,
+          "min_ms": 0.124,
+          "max_ms": 0.17,
+          "samples_ms": [
+            0.17,
+            0.129,
+            0.14,
+            0.161,
+            0.133,
+            0.126,
+            0.124,
+            0.144,
+            0.155
+          ]
+        },
+        "operators": [
+          "Index Seek [VEHICLE_MODEL] [UQ_MODEL_Name]"
+        ],
+        "logical_reads": 2,
+        "plan_file": "make-and-model-with.sqlplan"
+      }
+    }
+  },
+  "writes": {
+    "without": {
+      "rows": 1500,
+      "insert": {
+        "runs": 9,
+        "mean_ms": 74.161,
+        "min_ms": 12.408,
+        "max_ms": 183.443,
+        "samples_ms": [
+          12.408,
+          26.4,
+          22.884,
+          175.43,
+          127.131,
+          15.612,
+          85.597,
+          183.443,
+          18.549
+        ]
+      },
+      "update": {
+        "runs": 9,
+        "mean_ms": 1285.998,
+        "min_ms": 1057.346,
+        "max_ms": 1693.077,
+        "samples_ms": [
+          1154.191,
+          1693.077,
+          1275.163,
+          1272.245,
+          1214.852,
+          1272.58,
+          1057.346,
+          1411.005,
+          1223.528
+        ]
+      }
+    },
+    "with": {
+      "rows": 1500,
+      "insert": {
+        "runs": 9,
+        "mean_ms": 137.545,
+        "min_ms": 26.87,
+        "max_ms": 358.091,
+        "samples_ms": [
+          39.619,
+          160.132,
+          29.943,
+          70.529,
+          292.51,
+          358.091,
+          217.629,
+          42.579,
+          26.87
+        ]
+      },
+      "update": {
+        "runs": 9,
+        "mean_ms": 1409.152,
+        "min_ms": 1173.776,
+        "max_ms": 1592.305,
+        "samples_ms": [
+          1173.776,
+          1592.305,
+          1405.63,
+          1242.658,
+          1282.335,
+          1473.944,
+          1536.131,
+          1441.848,
+          1533.744
+        ]
+      }
+    }
+  },
+  "views": {
+    "Available vehicles by branch and model": {
+      "rows": 314,
+      "view": {
+        "runs": 9,
+        "mean_ms": 2.968,
+        "min_ms": 1.907,
+        "max_ms": 9.293,
+        "samples_ms": [
+          9.293,
+          2.694,
+          2.577,
+          2.153,
+          2.116,
+          1.907,
+          1.997,
+          1.937,
+          2.034
+        ]
+      },
+      "base": {
+        "runs": 9,
+        "mean_ms": 2.322,
+        "min_ms": 1.883,
+        "max_ms": 3.234,
+        "samples_ms": [
+          3.234,
+          3.04,
+          2.394,
+          2.259,
+          2.102,
+          1.883,
+          1.987,
+          1.928,
+          2.075
+        ]
+      }
+    },
+    "Lead response by branch": {
+      "rows": 1,
+      "view": {
+        "runs": 9,
+        "mean_ms": 18.547,
+        "min_ms": 13.834,
+        "max_ms": 22.669,
+        "samples_ms": [
+          16.711,
+          15.078,
+          15.283,
+          16.402,
+          13.834,
+          22.274,
+          22.669,
+          22.378,
+          22.294
+        ]
+      },
+      "base": {
+        "runs": 9,
+        "mean_ms": 18.421,
+        "min_ms": 14.884,
+        "max_ms": 23.339,
+        "samples_ms": [
+          15.26,
+          15.377,
+          15.048,
+          15.803,
+          14.884,
+          21.005,
+          22.748,
+          23.339,
+          22.324
+        ]
+      }
+    }
+  }
+}
